@@ -1,0 +1,274 @@
+:root {
+  --bg: #f6f3ee;
+  --text: #1b1b1b;
+  --accent: #e05a3f;
+  --accent-dark: #c0442c;
+  --card: #ffffff;
+  --border: #ded8cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #f9f6f1 0%, #f3efe6 45%, #ede7da 100%);
+  color: var(--text);
+}
+
+[data-theme="dark"] {
+  --bg: #181716;
+  --text: #f4f1ea;
+  --accent: #f07a5b;
+  --accent-dark: #f4b1a1;
+  --card: #23211f;
+  --border: #3f3933;
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(circle at top left, #2b2723, #181716 70%);
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+}
+
+[data-theme="dark"] .top-nav {
+  background: rgba(30, 28, 25, 0.92);
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--accent-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a,
+.nav-links button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 2px rgba(31, 28, 26, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background-color: var(--border);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text);
+  stroke-width: 2px;
+  fill: none;
+}
+
+.theme-toggle .icon-sun {
+  fill: var(--accent);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+.nav-links a:hover,
+.nav-links button:hover {
+  background: var(--border);
+}
+
+.app {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px 60px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(23, 20, 18, 0.08);
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button.primary:disabled {
+  background: #d2b7b0;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notice {
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.notice.success {
+  background: #e0f2e6;
+  border: 1px solid #8fc3a0;
+}
+
+.notice.error {
+  background: #f8e1dd;
+  border: 1px solid #d89a92;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.user-table th,
+.user-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumbs {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.breadcrumbs a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.breadcrumbs span {
+  color: var(--border);
+}
+
+.breadcrumbs .crumb-current {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.level-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.level-form label {
+  font-weight: 600;
+}
+
+.level-form select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

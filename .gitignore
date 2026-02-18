@@ -1,0 +1,31 @@
+.env
+.env.*
+!.env-example
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.log
+.env
+.venv/
+venv/
+.envrc
+.DS_Store
+.envrc
+.env.local
+.idea/
+.vscode/
+node_modules/
+frontend/.cache/
+
+# Python build
+build/
+dist/
+*.egg-info/
+
+# Local tooling
+.env
+.env.*
